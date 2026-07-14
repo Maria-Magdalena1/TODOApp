@@ -16,7 +16,7 @@ public class TaskController {
     private final TaskService taskService;
 
     @PostMapping
-    public TaskDTO create(@PathVariable Long userId,
+    public TaskDTO create(@PathVariable("userId") Long userId,
                                           @Valid @RequestBody CreateTaskRequest request) {
         return taskService.createTask(userId, request);
     }
@@ -28,12 +28,12 @@ public class TaskController {
 
     @PatchMapping("/{taskId}")
     public TaskDTO update(@PathVariable Long taskId,
-                                          @RequestParam boolean completed) {
+                          @RequestParam boolean completed, @PathVariable String userId) {
         return taskService.updateTask(taskId, completed);
     }
 
     @DeleteMapping("/{taskId}")
-    public void delete(@PathVariable Long taskId) {
+    public void delete(@PathVariable Long taskId, @PathVariable String userId) {
         taskService.deleteTask(taskId);
     }
 }
